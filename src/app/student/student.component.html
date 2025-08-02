@@ -1,0 +1,38 @@
+<h2>Student Form</h2>
+
+<form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+  <label>Name:</label>
+  <input type="text" formControlName="name">
+  <div *ngIf="studentForm.get('name')?.invalid && studentForm.get('name')?.touched" style="color:red">
+    Name is required
+  </div><br>
+
+  <label>Course:</label>
+  <input type="text" formControlName="course">
+  <div *ngIf="studentForm.get('course')?.invalid && studentForm.get('course')?.touched" style="color:red">
+    Course is required
+  </div><br>
+
+  <label>Age:</label>
+  <input type="number" formControlName="age">
+  <div *ngIf="studentForm.get('age')?.invalid && studentForm.get('age')?.touched" style="color:red">
+    Age is required
+  </div><br>
+
+  <button type="submit" [disabled]="studentForm.invalid">
+    {{ editMode ? 'Update Student' : 'Add Student' }}
+  </button>
+</form>
+
+<!-- Messages -->
+<div *ngIf="successMessage" style="color: green;">{{ successMessage }}</div>
+<div *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</div>
+
+<h3>Student List</h3>
+<ul>
+  <li *ngFor="let student of students">
+    {{ student.name }} | {{ student.course }} | {{ student.age }}
+    <button (click)="editStudent(student)">Edit</button>
+    <button (click)="deleteStudent(student._id)">Delete</button>
+  </li>
+</ul>
